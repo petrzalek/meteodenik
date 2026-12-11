@@ -1,0 +1,9 @@
+package cz.utb.meteodenik
+
+import android.app.Application
+import dagger.hilt.android.HiltAndroidApp
+
+@HiltAndroidApp
+class MeteoAplikace : Application()      // prázdná – stačí anotace
+
+// AndroidManifest.xml:  <application android:name=".MeteoAplikace" … >

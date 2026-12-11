@@ -41,6 +41,8 @@
     <string name="chyba_jina_site">The connection could not be completed.</string>
     <string name="akce_zkusit_znovu">Try again</string>
     <string name="akce_obnovit">Refresh</string>
+    <string name="teplota_s_jednotkou">%1$.1f %2$s</string>
+    <string name="prepnout_jednotky">°C / °F</string>
     <string name="seznam_titulek_pocet">My cities — %1$s</string>
     <plurals name="pocet_zaznamu">
         <item quantity="one">%1$d record</item>
