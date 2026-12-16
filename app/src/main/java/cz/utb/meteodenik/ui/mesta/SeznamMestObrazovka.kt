@@ -4,16 +4,16 @@ package cz.utb.meteodenik.ui.mesta
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -23,6 +23,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import cz.utb.meteodenik.R
 import cz.utb.meteodenik.prace.Planovac
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SeznamMestObrazovka(
     onMestoKliknuto: (Int) -> Unit,
@@ -31,24 +32,23 @@ fun SeznamMestObrazovka(
     val stav by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
 
-    Scaffold { insety ->
-        Column(modifier = Modifier.padding(insety)) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 12.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = stringResource(R.string.mesta_titulek),
-                    style = MaterialTheme.typography.headlineSmall
-                )
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = {
+                    Text(stringResource(R.string.mesta_titulek))
+                },
+                actions = {
+                    TextButton(onClick = viewModel::prepniJednotku) {
+                        Text(stringResource(R.string.prepnout_jednotky))
+                    }
 
-                TextButton(onClick = viewModel::prepniJednotku) {
-                    Text(stringResource(R.string.prepnout_jednotky))
+                    TlacitkoExportCsv(mesta = stav.mesta)
                 }
-            }
+            )
+        }
+    ) { insety ->
+        Column(modifier = Modifier.padding(insety)) {
 
             Row(
                 modifier = Modifier.padding(horizontal = 16.dp),

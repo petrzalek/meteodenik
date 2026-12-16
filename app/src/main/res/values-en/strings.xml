@@ -43,6 +43,14 @@
     <string name="akce_obnovit">Refresh</string>
     <string name="teplota_s_jednotkou">%1$.1f %2$s</string>
     <string name="prepnout_jednotky">°C / °F</string>
+    <string name="export_csv">Export CSV</string>
+    <string name="export_csv_popis">Export the list of cities and their weather to a CSV file.</string>
+    <string name="export_chooser">Share export</string>
+    <string name="export_selhal">Export failed.</string>
+    <string name="vyber_obrazek">Choose image</string>
+    <string name="obrazek_mesta">City image</string>
+    <string name="perm_cteni_mest_label">Read cities</string>
+    <string name="perm_cteni_mest_desc">Permission to read the list of cities and their weather.</string>
     <string name="seznam_titulek_pocet">My cities — %1$s</string>
     <plurals name="pocet_zaznamu">
         <item quantity="one">%1$d record</item>

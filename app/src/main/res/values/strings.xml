@@ -43,6 +43,14 @@
     <string name="akce_obnovit">Obnovit</string>
     <string name="teplota_s_jednotkou">%1$.1f %2$s</string>
     <string name="prepnout_jednotky">°C / °F</string>
+    <string name="export_csv">Exportovat CSV</string>
+    <string name="export_csv_popis">Exportovat seznam měst a jejich počasí do souboru CSV.</string>
+    <string name="export_chooser">Sdílet export</string>
+    <string name="export_selhal">Export se nezdařil.</string>
+    <string name="vyber_obrazek">Vybrat obrázek</string>
+    <string name="obrazek_mesta">Obrázek města</string>
+    <string name="perm_cteni_mest_label">Čtení měst</string>
+    <string name="perm_cteni_mest_desc">Oprávnění ke čtení seznamu měst a jejich počasí.</string>
     <string name="seznam_titulek_pocet">Moje města — %1$s</string>
     <plurals name="pocet_zaznamu">
         <item quantity="one">%1$d záznam</item>
