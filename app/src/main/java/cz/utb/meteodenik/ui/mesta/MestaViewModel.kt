@@ -1,3 +1,4 @@
+
 package cz.utb.meteodenik.ui.mesta
 
 import androidx.lifecycle.ViewModel
@@ -31,23 +32,32 @@ class MestaViewModel @Inject constructor(
     private val stavAkce = MutableStateFlow(StavAkce())
 
     val uiState: StateFlow<MestaUiState> = combine(
-        repository.sledujMesta(),   // z Roomu
-        nastaveni.jednotka,         // z DataStore
-        stavAkce                    // z paměti
+        repository.sledujMesta(),
+        nastaveni.jednotka,
+        stavAkce
     ) { mesta, jednotka, akce ->
-        MestaUiState(mesta = mesta, jednotka = jednotka, nacitaSe = akce.nacitaSe, chyba = akce.chyba)
+        MestaUiState(
+            mesta = mesta,
+            jednotka = jednotka,
+            nacitaSe = akce.nacitaSe,
+            chyba = akce.chyba
+        )
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5_000),
         initialValue = MestaUiState(nacitaSe = true)
     )
 
-    init { obnov() }
+    init {
+        obnov()
+    }
 
     fun obnov(vynutit: Boolean = false) {
         viewModelScope.launch {
             stavAkce.update { it.copy(nacitaSe = true, chyba = null) }
+
             val chyba = repository.obnovPocasi(vynutit)
+
             stavAkce.update { it.copy(nacitaSe = false, chyba = chyba) }
         }
     }

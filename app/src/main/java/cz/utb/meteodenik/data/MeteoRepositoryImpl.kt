@@ -1,12 +1,14 @@
+
 package cz.utb.meteodenik.data
 
+import android.util.Log
 import cz.utb.meteodenik.data.local.MestoDao
 import cz.utb.meteodenik.data.local.MestoEntity
 import cz.utb.meteodenik.data.local.ZaznamEntity
 import cz.utb.meteodenik.data.local.doDomeny
 import cz.utb.meteodenik.data.remote.GeoApi
 import cz.utb.meteodenik.data.remote.MeteoApi
-import cz.utb.meteodenik.data.remote.toDomain      // mapování DTO → model z lekce 11
+import cz.utb.meteodenik.data.remote.toDomain
 import cz.utb.meteodenik.model.Mesto
 import cz.utb.meteodenik.model.MestoSPocasim
 import cz.utb.meteodenik.model.NalezeneMesto
@@ -26,7 +28,7 @@ class MeteoRepositoryImpl @Inject constructor(
         dao.sledujMestaSMerenimi().map { radky -> radky.map { it.doDomeny() } }
 
     override suspend fun obnovPocasi(vynutit: Boolean): DuvodSelhani? {
-        if (dao.nactiMesta().isEmpty()) {     // DOČASNĚ – dokud nemáte přidávání měst
+        if (dao.nactiMesta().isEmpty()) {
             dao.vlozMesto(MestoEntity(nazev = "Zlín", sirka = 49.2265, delka = 17.6683))
         }
         var prvniChyba: DuvodSelhani? = null
@@ -36,7 +38,6 @@ class MeteoRepositoryImpl @Inject constructor(
             }) {
                 is VysledekSite.Uspech -> {
                     val z = v.data.toDomain()
-                    // Jediný zápis do zdroje pravdy. UI se o něm dozví Flow-em.
                     dao.ulozZaznam(
                         ZaznamEntity(
                             mestoId = mesto.id,
@@ -57,7 +58,6 @@ class MeteoRepositoryImpl @Inject constructor(
 
     override suspend fun pridejMesto(nalezene: NalezeneMesto) {
         dao.vlozMesto(MestoEntity(nazev = nalezene.nazev, sirka = nalezene.sirka, delka = nalezene.delka))
-        // Žádné volání sítě – nové město se doplní při nejbližší obnově.
     }
 
     override suspend fun smazMesto(mesto: Mesto) =
