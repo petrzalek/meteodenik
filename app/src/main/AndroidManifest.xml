@@ -67,7 +67,8 @@
             android:authorities="cz.utb.meteodenik.provider"
             android:enabled="true"
             android:exported="true"
-            android:readPermission="cz.utb.meteodenik.permission.CTENI_MEST" />
+            android:readPermission="cz.utb.meteodenik.permission.CTENI_MEST"
+            android:writePermission="cz.utb.meteodenik.permission.CTENI_MEST" />
 
     </application>
 
