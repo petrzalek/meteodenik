@@ -15,7 +15,9 @@ class ZaznamUlozenReceiver(
     }
 
     override fun onReceive(context: Context, intent: Intent) {
-        val mesto = intent.getStringExtra(EXTRA_MESTO) ?: return
+        val mesto = intent.getStringExtra(EXTRA_MESTO)
+            ?.trim()
+            ?.takeIf { it.isNotEmpty() && it.length <= 100 } ?: return
         if (BuildConfig.DEBUG) {
             Log.d("Cyklus", "Receiver  onReceive  mesto=$mesto")
         }

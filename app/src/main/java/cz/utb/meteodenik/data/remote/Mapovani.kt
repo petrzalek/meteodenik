@@ -8,19 +8,19 @@ import cz.utb.meteodenik.model.StavPocasi
 import java.time.LocalDateTime
 
 internal fun PredpovedDto.toDomain(): MeteoZaznam = MeteoZaznam(
-    cas = LocalDateTime.parse(current.time),
-    teplotaC = current.teplotaC,
-    vlhkostProcent = current.vlhkostProcent,
-    rychlostVetruKmH = current.rychlostVetruKmH,
+    cas = runCatching { LocalDateTime.parse(current.time) }.getOrDefault(LocalDateTime.now()),
+    teplotaC = if (current.teplotaC.isNaN() || current.teplotaC < -100.0 || current.teplotaC > 100.0) 0.0 else current.teplotaC,
+    vlhkostProcent = current.vlhkostProcent.coerceIn(0, 100),
+    rychlostVetruKmH = if (current.rychlostVetruKmH < 0) 0.0 else current.rychlostVetruKmH,
     stav = wmoNaStav(current.kodPocasi)
 )
 
 internal fun GeoMistoDto.toDomain(): NalezeneMesto = NalezeneMesto(
-    nazev = name,
-    kraj = admin1,
-    stat = country,
-    sirka = latitude,
-    delka = longitude
+    nazev = name.take(100).trim(),
+    kraj = admin1?.take(100)?.trim(),
+    stat = country?.take(100)?.trim(),
+    sirka = latitude.coerceIn(-90.0, 90.0),
+    delka = longitude.coerceIn(-180.0, 180.0)
 )
 
 /** Číselník WMO podle open-meteo.com/en/docs (ověřeno 31. 8. 2026). */
