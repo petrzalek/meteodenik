@@ -13,7 +13,7 @@ object Planovac {
             .setRequiresBatteryNotLow(true)
             .build()
         val pozadavek = PeriodicWorkRequestBuilder<AktualizaceWorker>(
-            repeatInterval = 15, repeatIntervalTimeUnit = TimeUnit.MINUTES   // dnes na zkoušku 15 MINUTES
+            repeatInterval = 1, repeatIntervalTimeUnit = TimeUnit.HOURS
         )
             .setConstraints(podminky)
             .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 30, TimeUnit.SECONDS)
