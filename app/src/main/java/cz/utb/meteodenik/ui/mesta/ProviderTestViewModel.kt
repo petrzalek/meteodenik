@@ -4,6 +4,7 @@ import android.net.Uri
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import cz.utb.meteodenik.BuildConfig
 import cz.utb.meteodenik.data.MestaKontrakt
 import cz.utb.meteodenik.data.MestaProviderKlient
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -17,8 +18,10 @@ class ProviderTestViewModel @Inject constructor(
 
     fun otestuj(uri: Uri = MestaKontrakt.URI_MESTA) {
         viewModelScope.launch {
-            Log.d("Provider", "Typ: ${klient.typ(uri)}")
-            Log.d("Provider", "Seznam přes resolver: ${klient.precti(uri)}")
+            if (BuildConfig.DEBUG) {
+                Log.d("Provider", "Typ: ${klient.typ(uri)}")
+                Log.d("Provider", "Seznam přes resolver: ${klient.precti(uri)}")
+            }
         }
     }
 }

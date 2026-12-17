@@ -41,7 +41,9 @@ class MestaProvider : ContentProvider() {
     }
 
     override fun onCreate(): Boolean {
-        Log.d("Provider", "onCreate")
+        if (cz.utb.meteodenik.BuildConfig.DEBUG) {
+            Log.d("Provider", "onCreate")
+        }
         return true
     }
 

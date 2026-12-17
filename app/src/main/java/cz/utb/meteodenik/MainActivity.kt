@@ -19,7 +19,9 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        Log.d("Provider", "activity onCreate")
+        if (BuildConfig.DEBUG) {
+            Log.d("Provider", "activity onCreate")
+        }
 
         enableEdgeToEdge()
         setContent {
